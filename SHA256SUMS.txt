@@ -1,0 +1,2 @@
+8bd662a21f8124d234e6adb1bebc2c84910eb400c425434edcf52362091dea41  PlanExc_Setup_1.0.4.86.exe
+cfe92396e75ac7d14c87ad24694a53bd498b5a5e7bbf5478fe00d640c7f20a8c  PlanExc_Setup_1.0.4.86.msi

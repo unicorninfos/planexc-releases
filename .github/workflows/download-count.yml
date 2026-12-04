@@ -1,0 +1,42 @@
+name: Download count report
+
+on:
+  schedule:
+    - cron: "47 5 */3 * *"   # 9:47 AM Dubai, every 3 days
+  workflow_dispatch: {}
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post download counts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          DATE=$(TZ=Asia/Dubai date +%Y-%m-%d)
+          gh api "repos/$REPO/releases?per_page=100" > rel.json
+          TOTAL=$(jq '[.[].assets[] | select(.name|test("\\.(exe|msi)$")) | .download_count] | add // 0' rel.json)
+          {
+            echo "**PlanExc downloads - $DATE**"
+            echo
+            echo "Total installer downloads (.exe + .msi): **$TOTAL**"
+            echo
+            echo "| Release | .exe | .msi |"
+            echo "|---|---:|---:|"
+            jq -r '.[] | "| \(.tag_name) | \([.assets[]|select(.name|endswith(".exe"))|.download_count]|add // 0) | \([.assets[]|select(.name|endswith(".msi"))|.download_count]|add // 0) |"' rel.json
+            echo
+            echo "_Counts include your own test downloads._"
+          } > body.md
+          NUM=$(gh api "repos/$REPO/issues?state=open&labels=download-report" --jq '.[0].number // empty')
+          if [ -z "$NUM" ]; then
+            gh api "repos/$REPO/labels" -f name=download-report -f color=2EC4C4 >/dev/null 2>&1 || true
+            gh api "repos/$REPO/issues" -f title="PlanExc download counts" -f "labels[]=download-report" -F body=@body.md
+          else
+            gh api "repos/$REPO/issues/$NUM/comments" -F body=@body.md
+          fi

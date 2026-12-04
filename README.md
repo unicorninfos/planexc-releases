@@ -11,13 +11,12 @@ Get the latest installer from the [Releases page](../../releases/latest).
 | File | Use |
 |---|---|
 | `PlanExc_Setup_<version>.exe` | Installer with the usual wizard |
-| `PlanExc_Setup_<version>.msi` | Installer for managed or scripted installs |
 | `SHA256SUMS.txt` | Checksums to confirm the files were not changed |
 
 ## Requirements
 
 - Windows 10 or 11, 64-bit
-- [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0). The EXE installer offers the download page if it is missing.
+- Microsoft .NET 10 Desktop Runtime (64-bit). If it is missing, the installer says so and its **Download** button gets the right file. Direct download: [windowsdesktop-runtime-win-x64.exe](https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe). Run it, then run the PlanExc installer again.
 
 ## Trial
 
@@ -27,7 +26,7 @@ Get the latest installer from the [Releases page](../../releases/latest).
 
 ## Windows SmartScreen
 
-Beta builds are not yet code-signed, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**, only for installers you downloaded from this page.
+From Build04CF the installer and PlanExc's own files are code-signed by **UNICORN INFO SOLUTIONS**. A new certificate can still show "Windows protected your PC" for a while; check that the publisher is UNICORN INFO SOLUTIONS, then choose **More info** > **Run anyway**. Only use installers downloaded from this page.
 
 ## Support
 

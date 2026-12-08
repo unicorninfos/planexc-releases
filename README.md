@@ -26,7 +26,7 @@ Get the latest installer from the [Releases page](../../releases/latest).
 
 ## Windows SmartScreen
 
-From Build04CF the installer and PlanExc's own files are code-signed by **UNICORN INFO SOLUTIONS**. A new certificate can still show "Windows protected your PC" for a while; check that the publisher is UNICORN INFO SOLUTIONS, then choose **More info** > **Run anyway**. Only use installers downloaded from this page.
+In beta builds the installer is code-signed by **UNICORN INFO SOLUTIONS**; PlanExc's own files are signed at the full release. A new certificate can still show "Windows protected your PC" for a while; check that the publisher is UNICORN INFO SOLUTIONS, then choose **More info** > **Run anyway**. Only use installers downloaded from this page.
 
 ## Support
 

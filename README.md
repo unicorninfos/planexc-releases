@@ -32,4 +32,4 @@ In beta builds the installer is code-signed by **UNICORN INFO SOLUTIONS**; PlanE
 
 Write to support@planexc.com. For activation questions: activate@planexc.com.
 
-Copyright © 2026 Unicorn Info Solutions. All Rights Reserved.
+Copyright © 2027 Unicorn Info Solutions. All Rights Reserved.
